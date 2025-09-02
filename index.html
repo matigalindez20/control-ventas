@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ventas - iPhone Twins</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <h1>Control de Ventas | iPhone Twins</h1>
+        
+        <!-- ======================= COTIZADOR DÓLAR BLUE ======================= -->
+        <div id="dolar-ticker">
+            <h4>Dólar Blue Cba (Venta)</h4>
+            <p id="dolar-price">Cargando...</p>
+        </div>
+        <!-- ==================================================================== -->
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- FORMULARIO PARA AÑADIR VENTAS -->
+            <div id="form-container">
+                <h2>Registrar Nueva Venta</h2>
+                <form id="form-venta">
+                    <div class="form-group">
+                        <label for="producto-vendido">Modelo Vendido:</label>
+                        <input type="text" id="producto-vendido" placeholder="Ej: iPhone 14 Pro 256GB" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombre-cliente">Nombre del Cliente:</label>
+                        <input type="text" id="nombre-cliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monto-venta">Monto Total de la Venta:</label>
+                        <input type="number" id="monto-venta" placeholder="Ej: 1200" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comision-ganada">Comisión Ganada:</label>
+                        <input type="number" id="comision-ganada" placeholder="Ej: 100" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="observaciones">Observaciones (Opcional):</label>
+                        <textarea id="observaciones" rows="3" placeholder="Ej: Se tomó iPhone 11 como parte de pago..."></textarea>
+                    </div>
+                    <button type="submit">Guardar Venta</button>
+                </form>
+            </div>
+    
+            <!-- LISTA DONDE SE MOSTRARÁN LAS VENTAS REGISTRADAS -->
+            <div id="ventas-container">
+                
+                <div id="stats-container">
+                    <div class="stat-item">
+                        <h3>Comisión Total del Día</h3>
+                        <p id="total-comision-dia">$ 0.00</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>Comisión Total del Mes</h3>
+                        <p id="total-comision-mes">$ 0.00</p>
+                    </div>
+                </div>
+
+                <div class="titulo-dia">
+                    <h2>Ventas del Día</h2>
+                    <span id="fecha-actual"></span>
+                </div>
+                
+                <div id="lista-ventas">
+                    <p class="mensaje-vacio">Aún no has registrado ventas hoy.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DE CONFIRMACIÓN -->
+    <div class="modal-overlay" id="modal-confirmacion">
+        <div class="modal-box">
+            <h2>Confirmar Eliminación</h2>
+            <p>¿Realmente deseas eliminar esta venta? Esta acción no se puede deshacer.</p>
+            <div class="modal-actions">
+                <button class="modal-btn btn-cancel" id="cancel-delete">Cancelar</button>
+                <button class="modal-btn btn-confirm" id="confirm-delete">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

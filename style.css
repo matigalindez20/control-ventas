@@ -1,0 +1,342 @@
+/* Estilos Generales */
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Encabezado */
+header {
+    background-color: #000000;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid #ffd700;
+    position: relative; /* Necesario para posicionar el ticker */
+}
+header h1 {
+    color: #ffd700;
+    margin: 0;
+}
+
+/* Cotizador Dólar */
+#dolar-ticker {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background-color: #2b2b2b;
+    border-radius: 8px;
+    padding: 5px 15px;
+    text-align: center;
+    border: 1px solid #444;
+}
+#dolar-ticker h4 {
+    margin: 0;
+    font-size: 0.8em;
+    color: #ccc;
+    font-weight: normal;
+}
+#dolar-ticker p {
+    margin: 5px 0 0 0;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+/* Contenido principal */
+main {
+    padding: 20px;
+}
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #2b2b2b;
+    border-radius: 8px;
+}
+
+/* Formulario */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ffd700;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: #fff;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 1em;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ffd700;
+    color: #000;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+button:hover {
+    background-color: #e6c300;
+}
+
+/* Contenedor de ventas */
+#ventas-container {
+    margin-top: 40px;
+}
+.titulo-dia {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.titulo-dia h2 {
+    margin: 0;
+}
+#fecha-actual {
+    color: #aaa;
+    font-style: italic;
+}
+h2 {
+    color: #ffd700;
+}
+
+/* Estadísticas */
+#stats-container {
+    display: flex;
+    justify-content: space-around;
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.stat-item h3 {
+    margin: 0 0 10px 0;
+    color: #ffd700;
+    font-size: 1em;
+}
+.stat-item p {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+/* Lista de ventas */
+.venta-item {
+    background-color: #333;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border-left: 5px solid #ffd700;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.venta-item .info {
+    flex-grow: 1;
+}
+.venta-item .info p {
+    margin: 0 0 5px 0;
+}
+.venta-item .info .producto {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 8px;
+}
+.venta-item .info .cliente-hora {
+    color: #ccc;
+    font-size: 0.9em;
+}
+.venta-item .info .observacion {
+    color: #aae6ff;
+    font-style: italic;
+    font-size: 0.9em;
+    margin-top: 10px;
+    padding-top: 5px;
+    border-top: 1px dashed #555;
+    max-width: 90%;
+}
+.comision-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.comision {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+/* Icono de eliminar (papelera) */
+.delete-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    fill: #a7a7a7; /* Color gris por defecto */
+    transition: fill 0.3s ease;
+}
+.delete-icon:hover {
+    fill: #d32f2f; /* Se pone rojo al pasar el ratón */
+}
+
+.mensaje-vacio {
+    color: #888;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Estilos de la Ventana Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-box {
+    background-color: #2b2b2b;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    border-top: 4px solid #ffd700;
+}
+.modal-box h2 {
+    margin: 0 0 15px 0;
+}
+.modal-box p {
+    margin: 0 0 25px 0;
+    color: #ccc;
+}
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.modal-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    width: 120px;
+}
+.btn-cancel {
+    background-color: #555;
+    color: white;
+}
+.btn-cancel:hover {
+    background-color: #666;
+}
+.btn-confirm {
+    background-color: #d32f2f;
+    color: white;
+}
+.btn-confirm:hover {
+    background-color: #b71c1c;
+}
+
+/* =================================================================== */
+/* =================== ESTILOS RESPONSIVE (MÓVIL) =================== */
+/* =================================================================== */
+
+@media (max-width: 768px) {
+    /* Ajustes generales para el cuerpo y el contenedor principal */
+    body {
+        padding: 0;
+    }
+    main {
+        padding: 10px;
+    }
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    /* --- Arreglo del Encabezado --- */
+    header {
+        display: flex;
+        flex-direction: column; /* Apila el título y el ticker verticalmente */
+        gap: 15px; /* Añade espacio entre ellos */
+        padding: 15px;
+    }
+    header h1 {
+        font-size: 1.5em; /* Reduce un poco el tamaño del título */
+    }
+    #dolar-ticker {
+        position: static; /* Quita el posicionamiento absoluto que causaba el problema */
+        margin: 0 auto; /* Centra el ticker */
+        width: 80%;
+        max-width: 250px;
+    }
+    
+    /* Apila las estadísticas verticalmente */
+    #stats-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .stat-item p {
+        font-size: 1.6em; /* Reduce un poco los números grandes */
+    }
+
+    /* Ajuste en la lista de ventas */
+    .venta-item {
+        flex-direction: column; /* Apila la info y la comisión */
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .comision-container {
+        width: 100%;
+        justify-content: flex-end; /* Alinea la comisión y el botón a la derecha */
+    }
+    .comision {
+        font-size: 1.3em;
+    }
+
+    /* Ajuste del Título del Día */
+    .titulo-dia {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    /* Ajuste de la ventana Modal */
+    .modal-box {
+        width: 90%;
+    }
+    .modal-actions {
+        flex-direction: column;
+    }
+    .modal-btn {
+        width: 100%;
+    }
+}
